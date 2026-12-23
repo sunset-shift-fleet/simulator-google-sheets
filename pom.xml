@@ -32,7 +32,7 @@
 
     <citrus.simulator.version>1.0.3</citrus.simulator.version>
     <citrus.version>2.7.3</citrus.version>
-    <spring.boot.version>2.7.18</spring.boot.version>
+    <spring.boot.version>1.5.18.RELEASE</spring.boot.version>
     <junit.version>4.12</junit.version>
 
     <docker.maven.plugin.version>0.28.0</docker.maven.plugin.version>
@@ -67,7 +67,6 @@
     <dependency>
       <groupId>org.springframework.security.oauth</groupId>
       <artifactId>spring-security-oauth2</artifactId>
-      <version>2.5.2.RELEASE</version>
     </dependency>
     <dependency>
       <groupId>org.springframework.boot</groupId>
@@ -168,6 +167,10 @@
         <configuration>
           <archive>
             <addMavenDescriptor>true</addMavenDescriptor>
+            <manifestEntries>
+              <!-- Spring 4.3 (cglib) defines classes through ClassLoader.defineClass; Citrus Simulator 1.0.3 needs Spring 4 -->
+              <Add-Opens>java.base/java.lang</Add-Opens>
+            </manifestEntries>
           </archive>
         </configuration>
       </plugin>
@@ -185,7 +188,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-failsafe-plugin</artifactId>
-        <version>2.22.2</version>
+        <version>2.22.0</version>
         <configuration>
           <skip>${skipIntegrationTests}</skip>
           <additionalClasspathElements>
@@ -208,6 +211,9 @@
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-maven-plugin</artifactId>
         <version>${spring.boot.version}</version>
+        <configuration>
+          <jvmArguments>--add-opens java.base/java.lang=ALL-UNNAMED</jvmArguments>
+        </configuration>
         <executions>
           <execution>
             <goals>
