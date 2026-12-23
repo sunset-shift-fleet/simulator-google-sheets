@@ -30,9 +30,9 @@
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     <skipIntegrationTests>true</skipIntegrationTests>
 
-    <citrus.simulator.version>1.0.3</citrus.simulator.version>
+    <citrus.simulator.version>1.1.0</citrus.simulator.version>
     <citrus.version>2.7.3</citrus.version>
-    <spring.boot.version>2.7.18</spring.boot.version>
+    <spring.boot.version>2.5.15</spring.boot.version>
     <junit.version>4.12</junit.version>
 
     <docker.maven.plugin.version>0.28.0</docker.maven.plugin.version>

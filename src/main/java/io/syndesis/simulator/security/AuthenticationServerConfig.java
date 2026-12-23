@@ -22,6 +22,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.oauth2.common.DefaultOAuth2AccessToken;
@@ -49,7 +50,7 @@ public class AuthenticationServerConfig extends AuthorizationServerConfigurerAda
     private final AuthenticationManager authenticationManager;
 
     @Autowired
-    public AuthenticationServerConfig(SimulatorOAuthClientProperties clientProperties, AuthenticationManager authenticationManager) {
+    public AuthenticationServerConfig(SimulatorOAuthClientProperties clientProperties, @Lazy AuthenticationManager authenticationManager) {
         this.clientProperties = clientProperties;
         this.authenticationManager = authenticationManager;
     }
