@@ -1,4 +1,4 @@
-FROM openjdk:8-jdk
+FROM eclipse-temurin:17-jdk
 
 ARG APP_JAR=${project.artifactId}-${project.version}.jar
 
